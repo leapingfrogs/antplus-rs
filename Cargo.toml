@@ -1,0 +1,25 @@
+[package]
+name = "antplus-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "ANT+ USB protocol stack for fitness sensors and trainers: discovery, pairing, power/HR/FE-C data parsing, and trainer control."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/leapingfrogs/antplus-rs"
+homepage = "https://github.com/leapingfrogs/antplus-rs"
+documentation = "https://docs.rs/antplus-rs"
+authors = ["Ian Davies"]
+keywords = ["ant", "antplus", "cycling", "fitness", "usb"]
+categories = ["hardware-support", "api-bindings", "embedded"]
+
+# Import as `use antplus::...` even though the crates.io name is `antplus-rs`.
+[lib]
+name = "antplus"
+path = "src/lib.rs"
+
+[dependencies]
+rusb = { version = "0.9", features = ["vendored"] }
+tokio = { version = "1", features = ["sync", "time"] }
+thiserror = "2"
+log = "0.4"
